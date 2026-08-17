@@ -16,6 +16,10 @@ jobs:
         run: |
           docker build -t sample-app .
 
-  compliance:
-    needs: build
-    uses: kunalsambharwal36/compliance-pipeline/.github/workflows/security.yml@main
+compliance:
+  needs: build
+
+  uses: kunalsambharwal36/compliance-pipeline/.github/workflows/security.yml@main
+
+  with:
+    image_name: sample-app
