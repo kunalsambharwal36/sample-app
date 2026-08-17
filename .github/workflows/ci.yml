@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   build:
@@ -16,6 +19,13 @@ jobs:
         run: |
           docker build -t sample-app .
 
-  compliance:
-    needs: build
-    uses: kunalsambharwal36/compliance-pipeline/.github/workflows/security.yml@main
+compliance:
+  needs: build
+
+  uses: kunalsambharwal36/compliance-pipeline/.github/workflows/security.yml@main
+
+  with:
+    image_name: sample-app
+    dockerfile: Dockerfile
+    build_context: .
+    severity: HIGH,CRITICAL
