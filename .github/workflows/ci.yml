@@ -6,7 +6,6 @@ on:
       - main
 
 jobs:
-
   build:
     runs-on: ubuntu-latest
 
@@ -16,3 +15,7 @@ jobs:
       - name: Build Docker Image
         run: |
           docker build -t sample-app .
+
+  compliance:
+    needs: build
+    uses: kunalsambharwal36/compliance-pipeline/.github/workflows/security.yml@main
